@@ -55,7 +55,7 @@ oneOf : Inj ChoiceE sig
      => List a
      -> m a
 oneOf list =
-  send (Choose (map (delay . pure) list))
+  send (Choose (map (\v => the (Inf (m a)) (pure v)) list))
 
 ||| Introduce non-deterministic branching to a computation.
 public export
